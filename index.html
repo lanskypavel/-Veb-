@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LinguaWave — языковая школа</title>
+
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+  </head>
+
+  <body>
+    <!-- Шапка сайта -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #0d6efd;">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <img src="assets/logo.svg" alt="LinguaWave" width="28" height="28">
+          <span class="brand-text">LinguaWave</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNav" aria-controls="topNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="topNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-2">
+            <li class="nav-item"><a class="nav-link" href="#courses">Курсы</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">О нас</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+            <li class="nav-item"><a class="nav-link" href="account.html">Личный кабинет</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" id="changeApiKeyBtn" title="Сменить API Key">API Key</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Область уведомлений -->
+    <div class="container mt-3" id="notificationArea" aria-live="polite" aria-atomic="true">
+      <div class="alert alert-info mb-0">
+        Добро пожаловать! Проверьте новые курсы этого месяца — выберите курс и подайте заявку.
+      </div>
+    </div>
+
+    <main class="container my-4">
+      <!-- Блок описания -->
+      <section id="about" class="mb-5">
+        <h2 class="section-title mb-2">О нашей языковой школе</h2>
+        <p class="mb-0">
+          LinguaWave — это практико-ориентированное обучение иностранным языкам: разговорные клубы,
+          поддержка преподавателя, интерактивная платформа и гибкое расписание.
+          Выберите курс, найдите репетитора и оформите заявку онлайн.
+        </p>
+      </section>
+
+      <!-- Преимущества (Bootstrap Grid System) -->
+      <section class="mb-5">
+        <h3 class="section-title mb-3">Преимущества изучения иностранного языка</h3>
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+          <div class="col">
+            <div class="card card-advantage shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title">Глобальные возможности</h5>
+                <p class="card-text mb-0">Путешествия, работа и обучение за рубежом становятся проще.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card card-advantage shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title">Новые связи</h5>
+                <p class="card-text mb-0">Общайтесь с людьми со всего мира и расширяйте кругозор.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card card-advantage shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title">Карьерный рост</h5>
+                <p class="card-text mb-0">Иностранный язык усиливает ваше резюме и конкурентоспособность.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Курсы -->
+      <section id="courses" class="mb-4">
+        <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-3">
+          <div>
+            <h3 class="section-title mb-1">Предлагаемые курсы</h3>
+            <div class="small-muted">Пагинация реализована на клиенте: максимум 5 курсов на странице.</div>
+          </div>
+          <button class="btn btn-success" id="quickApplyBtn" type="button">Подать заявку на выбранный курс</button>
+        </div>
+
+        <div class="alert alert-light border d-flex flex-column flex-md-row justify-content-between gap-2">
+          <div id="selectedCourseHint">Курс не выбран.</div>
+          <div id="selectedTutorHint">Репетитор не выбран.</div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>#</th>
+                <th>Курс</th>
+                <th>Уровень</th>
+                <th>Преподаватель</th>
+                <th>Длительность</th>
+                <th>Часы/нед</th>
+                <th>Цена/час</th>
+                <th class="text-end">Действия</th>
+              </tr>
+            </thead>
+            <tbody id="coursesTbody"></tbody>
+          </table>
+        </div>
+
+        <nav aria-label="Courses pagination" class="d-flex justify-content-center">
+          <ul class="pagination" id="coursesPagination"></ul>
+        </nav>
+      </section>
+
+      <!-- Форма поиска курсов -->
+      <section class="mb-5">
+        <h3 class="section-title mb-3">Поиск курсов</h3>
+        <form id="courseSearchForm" class="row g-2">
+          <div class="col-12 col-md-8">
+            <input id="courseQuery" class="form-control" type="text" placeholder="Поиск по названию курса">
+          </div>
+          <div class="col-12 col-md-3">
+            <select id="courseLevel" class="form-select">
+              <option value="">Любой уровень</option>
+              <option value="Beginner">Начальный (Beginner)</option>
+              <option value="Intermediate">Средний (Intermediate)</option>
+              <option value="Advanced">Продвинутый (Advanced)</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-1 d-grid">
+            <button class="btn btn-primary" type="submit">Найти</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Репетиторы -->
+      <section class="mb-4">
+        <h3 class="section-title mb-3">Доступные репетиторы</h3>
+
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle bg-white">
+            <thead class="table-light">
+              <tr>
+                <th>Репетитор</th>
+                <th>Предлагает</th>
+                <th>Говорит</th>
+                <th>Опыт (лет)</th>
+                <th>Ставка</th>
+                <th class="text-end">Выбор</th>
+              </tr>
+            </thead>
+            <tbody id="tutorsTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="small-muted">
+          Список автоматически учитывает выбранный курс (если удаётся определить язык по названию курса).
+        </div>
+      </section>
+
+      <!-- Поиск репетиторов -->
+      <section class="mb-5">
+        <h3 class="section-title mb-3">Поиск репетиторов</h3>
+        <div class="row g-2">
+          <div class="col-12 col-md-6">
+            <label class="form-label mb-1" for="tutorLanguage">Предлагаемый язык</label>
+            <select id="tutorLanguage" class="form-select">
+              <option value="">Любой язык</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-4">
+            <label class="form-label mb-1" for="tutorLevel">Уровень языка</label>
+            <select id="tutorLevel" class="form-select">
+              <option value="">Любой</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-2">
+            <label class="form-label mb-1" for="tutorExperience">Опыт (лет, от)</label>
+            <input id="tutorExperience" class="form-control" type="number" min="0" placeholder="0">
+          </div>
+        </div>
+      </section>
+
+      <!-- Доп. задание: ссылка -->
+      <section class="mb-5">
+        <div class="alert alert-secondary d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2">
+          <div>
+            <div class="fw-semibold">Дополнительное задание</div>
+            <div class="small">Карта интерактивных учебных ресурсов (Яндекс.Карты).</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Футер -->
+    <footer id="contacts" class="footer py-4">
+      <div class="container">
+        <div class="row g-3 align-items-start">
+          <div class="col-12 col-md-6">
+            <div class="fw-semibold">Контакты</div>
+            <div>Почта: <a href="mailto:info@dfghjkl;">info@dfghjkl</a></div>
+            <div>Телефон: <a href="tel:+79999999090">+7 (999) 999-99-00</a></div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="fw-semibold">Полезные ссылки</div>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#courses">Курсы</a>
+              <a href="account.html">Личный кабинет</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Модальное окно: API key -->
+    <div class="modal fade" id="apiKeyModal" tabindex="-1" aria-labelledby="apiKeyTitle" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="apiKeyTitle">API Key</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <input id="apiKeyInput" class="form-control" type="text" placeholder="Например: 123e4567-e89b-12d3-a456-426655440000">
+          </div>
+          <div class="modal-footer">
+            <button id="apiKeySaveBtn" type="button" class="btn btn-primary">Сохранить</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно: оформление заявки -->
+    <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <form id="orderForm">
+            <div class="modal-header">
+              <h5 class="modal-title" id="orderModalTitle">Оформление заявки</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+              <input type="hidden" id="orderId" value="">
+              <input type="hidden" id="orderCourseId" value="">
+
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="orderCourseName">Название курса</label>
+                  <input id="orderCourseName" class="form-control" type="text" readonly>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="orderTeacher">Преподаватель</label>
+                  <input id="orderTeacher" class="form-control" type="text" readonly>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="orderStartDate">Дата начала</label>
+                  <select id="orderStartDate" class="form-select" required>
+                    <option value="">Выберите дату…</option>
+                  </select>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="orderStartTime">Время занятий</label>
+                  <select id="orderStartTime" class="form-select" required disabled>
+                    <option value="">Сначала выберите дату…</option>
+                  </select>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="orderDurationWeeks">Продолжительность</label>
+                  <input id="orderDurationWeeks" class="form-control" type="text" readonly>
+                  <div class="form-text">Длительность в неделях берётся из данных курса.</div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="orderLastLesson">Дата последнего занятия</label>
+                  <input id="orderLastLesson" class="form-control" type="text" readonly>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="orderPersons">Количество студентов (1–20)</label>
+                  <input id="orderPersons" class="form-control" type="number" min="1" max="20" value="1" required>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="form-label">Автоматические опции</label>
+                  <div id="orderAutoBadges"></div>
+                  <div class="form-text">Скидки/надбавки применяются автоматически по правилам методички.</div>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label">Дополнительные параметры обучения</label>
+                  <div class="row g-2">
+                    <div class="col-12 col-md-6">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="optSupplementary">
+                        <label class="form-check-label" for="optSupplementary">Доп. материалы (+2000 ₽ / студент)</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="optPersonalized">
+                        <label class="form-check-label" for="optPersonalized">Индивидуальные занятия (+1500 ₽ / неделя)</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="optExcursions">
+                        <label class="form-check-label" for="optExcursions">Культурные экскурсии (+25%)</label>
+                      </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="optAssessment">
+                        <label class="form-check-label" for="optAssessment">Оценка уровня владения (+300 ₽)</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="optInteractive">
+                        <label class="form-check-label" for="optInteractive">Интерактивная платформа (+50%)</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="d-flex align-items-center justify-content-between bg-light border rounded p-3">
+                    <div class="fw-semibold">Итоговая стоимость</div>
+                    <div class="fs-5 fw-bold" id="orderTotalCost">0 ₽</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+              <button type="submit" class="btn btn-primary" id="orderSubmitBtn">Отправить</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/index.js"></script>
+  </body>
+</html>
